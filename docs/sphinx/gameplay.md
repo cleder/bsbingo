@@ -36,10 +36,11 @@ This is deliberate: the spec excludes user accounts/authentication for players.
 
 ## Admin flow
 
+Kubernetes startup runs `python manage.py migrate` followed by `python manage.py seed_buzzwords` in the `backend-migration` initContainer, so fresh deployments load the curated initial buzzword list automatically.
+
 Staff sign in to `/admin/` (via the existing `python-social-auth` integration) to:
 
-- Run `python manage.py seed_buzzwords` on a fresh database to load
-  the curated initial buzzword list (safe to rerun).
+- Run `python manage.py seed_buzzwords` manually when needed (safe to rerun).
 - Add, edit, and bulk activate/deactivate `Buzzword` entries — only
   active buzzwords are eligible for boards generated afterward.
 - Inspect `Game`/`Player` records, including a finished game's recorded

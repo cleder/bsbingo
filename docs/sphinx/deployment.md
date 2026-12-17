@@ -23,8 +23,8 @@ The following environment variables are consumed by `config.settings.base`:
 | `DJANGO_SECRET_KEY` | Yes | `secrets-config` Secret | |
 | `DJANGO_SETTINGS_MODULE` | Yes | `app-config` ConfigMap (`config.settings.production` in the sandbox/production overlay) | |
 
-Migrations run automatically via the `backend-migration` initContainer (`python manage.py migrate`) after the `check-db-ready` initContainer confirms PostgreSQL is reachable.
-No manual migration step is required for a standard deploy.
+Migrations and initial buzzword seeding run automatically via the `backend-migration` initContainer (`python manage.py migrate && python manage.py seed_buzzwords`) after the `check-db-ready` initContainer confirms PostgreSQL is reachable.
+No manual migration or seeding step is required for a standard deploy.
 
 To run a migration manually (e.g. for debugging), exec into a running backend pod and run:
 
