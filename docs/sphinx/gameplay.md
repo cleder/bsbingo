@@ -38,6 +38,8 @@ This is deliberate: the spec excludes user accounts/authentication for players.
 
 Staff sign in to `/admin/` (via the existing `python-social-auth` integration) to:
 
+- Run `python manage.py seed_buzzwords` on a fresh database to load
+  the curated initial buzzword list (safe to rerun).
 - Add, edit, and bulk activate/deactivate `Buzzword` entries — only
   active buzzwords are eligible for boards generated afterward.
 - Inspect `Game`/`Player` records, including a finished game's recorded
