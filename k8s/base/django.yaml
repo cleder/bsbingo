@@ -82,7 +82,11 @@ spec:
             ]
         - name: backend-migration
           image: backend:latest
-          command: ["python", "manage.py", "migrate"]
+          command: [
+            "sh",
+            "-c",
+            "python manage.py migrate && python manage.py seed_buzzwords",
+          ]
           envFrom:
             - configMapRef:
                 name: app-config
